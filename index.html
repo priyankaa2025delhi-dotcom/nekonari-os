@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nekonari OS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NOISE OVERLAY -->
+
+    <div class="noise"></div>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            ✦
+        </div>
+
+        <div class="menu">
+
+            <!-- QUOTES -->
+
+            <div class="menu-item" onclick="openPanel('quotes')">
+                📜
+            </div>
+
+            <!-- FUN FACTS -->
+
+            <div class="menu-item" onclick="openPanel('notes')">
+                📝
+            </div>
+
+            <!-- PHOTOS -->
+
+            <div class="menu-item" onclick="openPanel('photos')">
+                📸
+            </div>
+
+            <!-- CALCULATOR -->
+
+            <div class="menu-item" onclick="openPanel('calculator')">
+                🧮
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SCREEN -->
+
+    <div class="screen">
+
+        <div class="hero">
+
+            <h1>NEKONARI</h1>
+
+            <p>a web os with all your needs</p>
+
+        </div>
+
+    </div>
+
+    <!-- QUOTES PANEL -->
+
+
+    <div class="panel" id="quotes">
+
+        <div class="panel-top">
+
+            <span>quotes.exe</span>
+
+            <button onclick="closePanel('quotes')">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="panel-content">
+
+            <h2>Famous Quotes 📜</h2>
+
+            <br>
+
+            <div class="quote-box">
+
+
+                <p>
+
+                    "Kill your expectations before your expectations kill you."
+
+                </p>
+
+                <span>
+
+                    — a wise man on the internet
+
+                </span>
+
+            </div>
+
+            <br>
+
+            <div class="quote-box">
+
+                <p>
+
+                    "The degree of civilization in a society can be judged by entering its prisons."
+
+                </p>
+
+
+                <span>
+
+                    — Fyodor Dostoevsky
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FUN FACTS PANEL -->
+
+    <div class="panel" id="notes">
+
+        <div class="panel-top">
+
+            <span>funfacts.txt</span>
+
+            <button onclick="closePanel('notes')">
+                ×
+            </button>
+
+
+        </div>
+
+        <div class="panel-content">
+
+            <h2>Random Fun Facts 🌌</h2>
+
+            <br>
+
+            <p>
+
+                - In 1947, engineers found a literal "moth" stuck in a relay of the Harvard Mark II computer. That is
+                why technical errors are called "bugs".
+
+            </p>
+
+            <br>
+
+            <p>
+
+        
+                - Astronauts have reported that space smells like searing steak, hot metal, and welding fumes.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PHOTO PANEL -->
+
+    <div class="panel" id="photos">
+
+        <div class="panel-top">
+
+            <span>gallery.exe</span>
+
+            <button onclick="closePanel('photos')">
+                ×
+            </button>
+
+        </div>
+
+        <div class="panel-content">
+
+            <div class="photos">
+
+
+                <img src="https://picsum.photos/200?1">
+                <img src="https://picsum.photos/200?2">
+                <img src="https://picsum.photos/200?3">
+                <img src="https://picsum.photos/200?4">
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CALCULATOR PANEL -->
+
+    <div class="panel" id="calculator">
+
+        <div class="panel-top">
+
+            <span>calculator.exe</span>
+
+            <button onclick="closePanel('calculator')">
+                ×
+            </button>
+
+        </div>
+
+        <div class="panel-content">
+
+            <input type="text" id="calc-screen" readonly>
+
+            <div class="calc-buttons">
+
+
+
+                <button onclick="addValue('7')">7</button>
+                <button onclick="addValue('8')">8</button>
+                <button onclick="addValue('9')">9</button>
+                <button onclick="addValue('/')">÷</button>
+
+                <button onclick="addValue('4')">4</button>
+                <button onclick="addValue('5')">5</button>
+                <button onclick="addValue('6')">6</button>
+                <button onclick="addValue('*')">×</button>
+
+                <button onclick="addValue('1')">1</button>
+                <button onclick="addValue('2')">2</button>
+                <button onclick="addValue('3')">3</button>
+                <button onclick="addValue('-')">−</button>
+
+                <button onclick="addValue('0')">0</button>
+                <button onclick="clearScreen()">C</button>
+                <button onclick="calculate()">=</button>
+                <button onclick="addValue('+')">+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // OPEN PANEL
+        function openPanel(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        // CLOSE PANEL
+        function closePanel(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // CALCULATOR FUNCTIONS
+
+        function addValue(value) {
+            document.getElementById("calc-screen").value += value;
+        }
+
+        function clearScreen() {
+            document.getElementById("calc-screen").value = "";
+        }
+
+        function calculate() {
+
+            try {
+
+                document.getElementById("calc-screen").value =
+                    eval(document.getElementById("calc-screen").value);
+
+            } catch {
+
+                document.getElementById("calc-screen").value = "Error";
+
+            }
+
+        }
+
+    </script>
+
+    <script>
+
+        // OPEN PANEL
+        function openPanel(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        // CLOSE PANEL
+        function closePanel(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // CALCULATOR
+        function addValue(value) {
+            document.getElementById("calc-screen").value += value;
+        }
+
+        function clearScreen() {
+            document.getElementById("calc-screen").value = "";
+        }
+
+        function calculate() {
+
+            try {
+
+                document.getElementById("calc-screen").value =
+                    eval(document.getElementById("calc-screen").value);
+
+            } catch {
+
+                document.getElementById("calc-screen").value = "Error";
+
+            }
+
+        }
+
+
+        // =========================
+        // DRAGGABLE WINDOWS
+        // =========================
+
+        
+        const panels = document.querySelectorAll(".panel");
+
+        panels.forEach(panel => {
+
+            const topBar = panel.querySelector(".panel-top");
+
+            let isDragging = false;
+
+            let offsetX = 0;
+            let offsetY = 0;
+
+            topBar.addEventListener("mousedown", (e) => {
+
+                isDragging = true;
+
+                offsetX = e.clientX - panel.offsetLeft;
+                offsetY = e.clientY - panel.offsetTop;
+
+                panel.style.position = "absolute";
+                panel.style.zIndex = 1000;
+
+            });
+
+            document.addEventListener("mousemove", (e) => {
+
+                if (!isDragging) return;
+
+                panel.style.left = (e.clientX - offsetX) + "px";
+                panel.style.top = (e.clientY - offsetY) + "px";
+
+            });
+
+            document.addEventListener("mouseup", () => {
+
+                isDragging = false;
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
